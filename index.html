@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: "Segoe UI", sans-serif;
+overflow:hidden;
+}
+
+/* pages */
+.page{
+position:fixed;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:40px;
+transition:opacity 1s;
+}
+
+.show{display:flex;animation:fade 1s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* alternating backgrounds */
+.pink{background:#ffd6e7;}
+.purple{background:#ead8ff;}
+
+/* text */
+.text{
+font-size:28px;
+max-width:700px;
+line-height:1.6;
+}
+
+/* button */
+.btn{
+margin-top:30px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:15px;
+background:#ff7ab6;
+color:white;
+cursor:pointer;
+}
+
+/* hearts */
+.heart{
+position:fixed;
+color:pink;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh)}
+to{transform:translateY(-10vh)}
+}
+
+/* petals */
+.petal{
+position:fixed;
+font-size:20px;
+animation:fall 8s linear infinite;
+}
+@keyframes fall{
+from{transform:translateY(-10vh)}
+to{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START PAGE -->
+<div class="page pink show" id="start">
+<div class="text">✨ I made something for you…</div>
+<button class="btn" onclick="startExperience()">🎀 Start Experience</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page purple" id="p1">
+<div class="text" id="t1"></div>
+<button class="btn" id="b1" onclick="next('p2')" style="display:none">Click Me ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page pink" id="p2">
+<div class="text" id="t2"></div>
+<button class="btn" id="b2" onclick="next('p3')" style="display:none">Click Me ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page purple" id="p3">
+<div class="text" id="t3"></div>
+<button class="btn" id="b3" onclick="next('p4')" style="display:none">Click Me ❤️</button>
+</div>
+
+<!-- FORGIVE PAGE -->
+<div class="page pink" id="p4">
+<div class="text">Tu mujhe maaf karegi? 🥺</div>
+<br>
+<button class="btn" onclick="next('finalYes')">Yes ❤️</button>
+<button class="btn" id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page purple" id="finalYes">
+<div class="text" id="finalText"></div>
+</div>
+
+<script>
+
+/* ---------- MUSIC ---------- */
+function startExperience(){
+document.getElementById("start").style.display="none";
+showPage("p1");
+
+let music=document.getElementById("bgMusic");
+music.currentTime=102; // 1:42
+music.play().catch(()=>{});
+}
+
+/* ---------- PAGE SWITCH ---------- */
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+document.getElementById(id).classList.add("show");
+document.getElementById(id).style.display="flex";
+
+if(id==="p1") typeText(text1,"t1","b1");
+if(id==="p2") typeText(text2,"t2","b2");
+if(id==="p3") typeText(text3,"t3","b3");
+if(id==="finalYes") typeText(finalMsg,"finalText");
+}
+
+function next(id){showPage(id)}
+
+/* ---------- TYPING ---------- */
+function typeText(text, elementId, buttonId){
+let i=0;
+let el=document.getElementById(elementId);
+el.innerHTML="";
+
+let typing=setInterval(()=>{
+el.innerHTML+=text.charAt(i);
+i++;
+if(i>=text.length){
+clearInterval(typing);
+if(buttonId) document.getElementById(buttonId).style.display="block";
+}
+},30);
+}
+
+/* ---------- NO BUTTON RUN ---------- */
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+/* ---------- FLOATING HEARTS ---------- */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},600);
+
+/* ---------- FALLING PETALS ---------- */
+setInterval(()=>{
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML="🌸";
+p.style.left=Math.random()*100+"vw";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),8000);
+},900);
+
+/* ---------- TEXT CONTENT ---------- */
+
+const text1=`Tu jaanti hai na… main perfect nahi hu.
+Kabhi kabhi galtiyan kar deta hu,
+kabhi zyada bol deta hu,
+kabhi chup rehkar hurt kar deta hu.
+
+Par ek cheez kabhi change nahi hui —
+mera care, mera respect, mera feeling tere liye.
+
+Tu meri life me sirf ek person nahi,
+tu meri peace hai, meri comfort hai,
+meri smile ka reason hai.
+
+Agar maine tujhe hurt kiya hai…
+toh sach me sorry.
+Dil se sorry.
+Bas ek chance de de sab thik karne ka.`
+
+const text2=`Sach bataun…
+jab tu ignore karti hai na,
+andar se sab quiet ho jata hai.
+
+Messages type karke delete karta rehta hu,
+sochta hu tu reply karegi ya nahi.
+
+Tu meri habit ban chuki hai.
+Teri awaaz, teri baatein,
+tera presence.
+
+Main bas yeh nahi chahta
+ki meri wajah se tu kabhi sad feel kare.
+
+Isliye yeh sab bana raha hu,
+taaki tu samajh sake —
+tu mere liye kitni important hai.`
+
+const text3=`Tu meri life ka sabse soft part hai.
+Teri smile dekhkar sab thik lagta hai.
+
+Agar time wapas la sakta,
+toh woh moment change karta
+jahan maine tujhe hurt kiya.
+
+Par ab sirf ek hi wish hai —
+tu phir se smile kare,
+aur mujhe ek chance de.
+
+Bas itna hi chahta hu…`
+
+const finalMsg=`I know I am not perfect, and I never will be. But what I truly know is how deeply I care about you. You are not just someone special in my life, you are the person who makes everything feel lighter, warmer, and meaningful.
+
+Your presence brings peace to my chaos, your smile heals the parts of me I never show, and your existence alone makes my world brighter. I am genuinely grateful for every moment, every conversation, and every memory we share.
+
+If I ever hurt you, I am truly sorry from the bottom of my heart. You mean more to me than words can ever express. Having you in my life is something I cherish every single day, and I promise to always value you, respect you, and care for you with all my heart.`
+
+</script>
+
+</body>
+</html>
